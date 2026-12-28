@@ -38,7 +38,12 @@ const fields = {
 };
 
 const out = {
-  contractNumber: document.getElementById("outContractNumber"),
+  contractNumber: [
+    document.getElementById("outContractNumber"),
+    document.getElementById("outContractNumberP2"),
+    document.getElementById("outContractNumberP3"),
+    document.getElementById("outContractNumberP4"),
+  ],
   contractDate: document.getElementById("outContractDate"),
   contractCity: document.getElementById("outContractCity"),
   operatorRep: document.getElementById("outOperatorRep"),
@@ -53,9 +58,18 @@ const out = {
   corrAddress: document.getElementById("outCorrAddress"),
   duration: document.getElementById("outDuration"),
   tariff: document.getElementById("outTariff"),
-  promoFee: document.getElementById("outPromoFee"),
-  regularFee: document.getElementById("outRegularFee"),
-  activationFee: document.getElementById("outActivationFee"),
+  promoFee: [
+    document.getElementById("outPromoFee"),
+    document.getElementById("outPromoFeeP4"),
+  ],
+  regularFee: [
+    document.getElementById("outRegularFee"),
+    document.getElementById("outRegularFeeP4"),
+  ],
+  activationFee: [
+    document.getElementById("outActivationFee"),
+    document.getElementById("outActivationFeeP4"),
+  ],
   installFull: document.getElementById("outInstallFull"),
   legalTitle: document.getElementById("outLegalTitle"),
   ipAddresses: document.getElementById("outIpAddresses"),
@@ -80,15 +94,19 @@ function isValidPesel(p) {
   return control === Number(p[10]);
 }
 
-function setField(el, value, fallback) {
+function setField(target, value, fallback) {
+  const list = Array.isArray(target) ? target : [target];
   const clean = (value || "").trim();
-  if (clean) {
-    el.textContent = clean;
-    el.className = "filled";
-  } else {
-    el.textContent = fallback;
-    el.className = "placeholder";
-  }
+  list.forEach((el) => {
+    if (!el) return;
+    if (clean) {
+      el.textContent = clean;
+      el.className = "filled";
+    } else {
+      el.textContent = fallback;
+      el.className = "placeholder";
+    }
+  });
 }
 
 function formatPln(val) {
@@ -222,6 +240,3 @@ document.getElementById("copyBtn").addEventListener("click", async () => {
 });
 
 updatePreview();
-```[cite: 1, 2, 6, 8]
-
-Chcesz dodać jeszcze konkretne warianty taryf z cennika albo sekcję z załącznikami (np. protokołem zdawczo-odbiorczym lub zgodami/oświadczeniami abonenta)?[cite: 7]
