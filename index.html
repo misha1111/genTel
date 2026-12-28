@@ -3,119 +3,228 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Generator Umowy Telekomunikacyjnej</title>
+  <title>Generator Umowy Abonenckiej — MAXNET</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="container">
     <!-- LEWA KOLUMNA: FORMULARZ -->
     <aside class="panel form-panel">
-      <h1>Generator umowy</h1>
+      <h1>Umowa abonencka</h1>
       <p class="subtitle">
-        Dane przetwarzane są wyłącznie lokalnie w Twojej przeglądarce.
+        Dane przetwarzane są wyłącznie lokalnie w przeglądarce.
       </p>
 
       <form id="contractForm" autocomplete="off">
-        <div class="form-group">
-          <label for="firstName">Imię</label>
-          <input type="text" id="firstName" placeholder="np. Jan" required />
-        </div>
+        <fieldset class="form-section">
+          <legend>Dane umowy i operatora</legend>
 
-        <div class="form-group">
-          <label for="lastName">Nazwisko</label>
-          <input type="text" id="lastName" placeholder="np. Kowalski" required />
-        </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="contractNumber">Umowa nr</label>
+              <input type="text" id="contractNumber" placeholder="np. MX/2026/001" />
+            </div>
+            <div class="form-group">
+              <label for="contractDate">Data zawarcia</label>
+              <input type="date" id="contractDate" />
+            </div>
+          </div>
 
-        <div class="form-group">
-          <label for="address">Adres zamieszkania</label>
-          <input
-            type="text"
-            id="address"
-            placeholder="np. ul. Przykładowa 1/2, 00-001 Miasto"
-            required
-          />
-        </div>
+          <div class="form-group">
+            <label for="contractCity">Miejscowość zawarcia</label>
+            <input type="text" id="contractCity" placeholder="np. Gdynia" />
+          </div>
 
-        <div class="form-group">
-          <label for="pesel">Numer PESEL</label>
-          <input
-            type="text"
-            id="pesel"
-            placeholder="11 cyfr"
-            maxlength="11"
-            inputmode="numeric"
-            required
-          />
+          <div class="form-group">
+            <label for="operatorRep">Reprezentowana przez (Dostawca)</label>
+            <input type="text" id="operatorRep" placeholder="np. Jan Nowak — Pełnomocnik" />
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Dane Abonenta</legend>
+
+          <div class="form-group">
+            <label for="fullName">Nazwisko i imię</label>
+            <input type="text" id="fullName" placeholder="np. Kowalski Jan" required />
+          </div>
+
+          <div class="form-group">
+            <label for="address">Adres zamieszkania / zameldowania</label>
+            <input type="text" id="address" placeholder="np. ul. Przykładowa 10/4" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="postalCode">Kod pocztowy</label>
+              <input type="text" id="postalCode" placeholder="00-000" maxlength="6" />
+            </div>
+            <div class="form-group">
+              <label for="city">Miejscowość</label>
+              <input type="text" id="city" placeholder="np. Gdynia" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="pesel">PESEL</label>
+              <input
+                type="text"
+                id="pesel"
+                placeholder="11 cyfr"
+                maxlength="11"
+                inputmode="numeric"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="phones">Telefony</label>
+              <input type="text" id="phones" placeholder="np. 600 100 200" />
+            </div>
+          </div>
           <small id="peselHint" class="hint"></small>
-        </div>
 
-        <div class="form-group checkbox-group">
-          <input type="checkbox" id="sameAddress" />
-          <label for="sameAddress">Miejsce instalacji takie samo jak adres</label>
-        </div>
+          <div class="form-group">
+            <label for="email">Adres e-mail</label>
+            <input type="email" id="email" placeholder="np. jan.kowalski@example.pl" />
+          </div>
 
-        <div class="form-group">
-          <label for="installLocation">Miejsce instalacji</label>
-          <input
-            type="text"
-            id="installLocation"
-            placeholder="np. ul. Kwiatowa 5, 00-002 Miasto"
-            required
-          />
-        </div>
+          <div class="form-group">
+            <label for="bankAccount">Indywidualny nr konta bankowego (BS SZTUM)</label>
+            <input type="text" id="bankAccount" placeholder="26 cyfr rachunku" />
+          </div>
 
-        <div class="form-group">
-          <label for="serviceType">Rodzaj usługi</label>
-          <select id="serviceType">
-            <option value="internet">Internet stacjonarny (światłowód)</option>
-            <option value="mobile">Telefonia komórkowa (abonament)</option>
-            <option value="bundle">Pakiet: Internet + Telewizja</option>
-          </select>
-        </div>
+          <div class="form-group">
+            <label for="referrerId">ID osoby polecającej</label>
+            <input type="text" id="referrerId" placeholder="opcjonalnie" />
+          </div>
 
-        <div class="form-group">
-          <label for="monthlyFee">Abonament miesięczny (zł)</label>
-          <input
-            type="number"
-            id="monthlyFee"
-            placeholder="np. 69.99"
-            step="0.01"
-            min="0"
-            required
-          />
-        </div>
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="sameCorrAddress" checked />
+            <label for="sameCorrAddress">Adres do korespondencji jak wyżej (jw.)</label>
+          </div>
 
-        <div class="form-group">
-          <label for="duration">Czas trwania umowy</label>
-          <select id="duration">
-            <option value="czas określony — 12 miesięcy">12 miesięcy</option>
-            <option value="czas określony — 24 miesiące" selected>24 miesiące</option>
-            <option value="czas nieokreślony">Czas nieokreślony</option>
-          </select>
-        </div>
+          <div id="corrAddressGroup" style="display: none;">
+            <div class="form-group">
+              <label for="corrAddress">Adres do korespondencji</label>
+              <input type="text" id="corrAddress" placeholder="Ulica i numer" />
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="corrPostal">Kod pocztowy (kor.)</label>
+                <input type="text" id="corrPostal" placeholder="00-000" maxlength="6" />
+              </div>
+              <div class="form-group">
+                <label for="corrCity">Miejscowość (kor.)</label>
+                <input type="text" id="corrCity" placeholder="Miejscowość" />
+              </div>
+            </div>
+          </div>
+        </fieldset>
 
-        <div class="form-group checkbox-group">
-          <input type="checkbox" id="hasEquipment" />
-          <label for="hasEquipment">Wydano urządzenie końcowe (router / dekoder)</label>
-        </div>
+        <fieldset class="form-section">
+          <legend>Usługa, okres i opłaty</legend>
 
-        <div class="form-group" id="equipmentGroup" style="display: none;">
-          <label for="equipmentModel">Model / opis urządzenia</label>
-          <input
-            type="text"
-            id="equipmentModel"
-            placeholder="np. Router Wi-Fi 6 + zasilacz"
-          />
-        </div>
+          <div class="form-group">
+            <label for="durationPeriod">1. Okres, na jaki została zawarta umowa</label>
+            <select id="durationPeriod">
+              <option value="czas określony — 12 miesięcy">Czas określony: 12 miesięcy</option>
+              <option value="czas określony — 24 miesiące" selected>Czas określony: 24 miesiące</option>
+              <option value="czas nieokreślony">Czas nieokreślony</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="tariff">Wybrana taryfa / Rodzaj usługi</label>
+            <select id="tariff">
+              <option value="Taryfa Internetowa — Światłowód">Taryfa Internetowa — Światłowód</option>
+              <option value="Usługa Internetowa (łącze stacjonarne)">Usługa Internetowa (łącze stacjonarne)</option>
+              <option value="Pakiet: Internet + Telewizja">Pakiet: Internet + Telewizja</option>
+              <option value="Usługa dodatkowa / inna">Usługa dodatkowa / inna</option>
+            </select>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="promoFee">Abonament w okresie promocyjnym (zł brutto)</label>
+              <input type="number" id="promoFee" placeholder="np. 49.00" step="0.01" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="regularFee">Abonament po promocji (zł brutto)</label>
+              <input type="number" id="regularFee" placeholder="np. 69.00" step="0.01" min="0" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="activationFee">Jednorazowa opłata aktywacyjna (zł)</label>
+            <input type="number" id="activationFee" placeholder="np. 49.00" step="0.01" min="0" />
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Miejsce instalacji, IP i eBOK</legend>
+
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="sameInstallAddress" />
+            <label for="sameInstallAddress">Miejsce instalacji jak adres zamieszkania</label>
+          </div>
+
+          <div class="form-group">
+            <label for="installAddress">Miejsce instalacji — adres</label>
+            <input type="text" id="installAddress" placeholder="Ulica i numer lokalu" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="installPostal">Kod pocztowy (inst.)</label>
+              <input type="text" id="installPostal" placeholder="00-000" maxlength="6" />
+            </div>
+            <div class="form-group">
+              <label for="installCity">Miejscowość (inst.)</label>
+              <input type="text" id="installCity" placeholder="Miejscowość" />
+            </div>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="legalTitle" checked />
+            <label for="legalTitle">Abonent oświadcza, że posiada tytuł prawny do lokalu</label>
+          </div>
+
+          <div class="form-group">
+            <label for="ipAddresses">3. Przydzielone adresy IP</label>
+            <input type="text" id="ipAddresses" placeholder="np. dynamiczny / 192.0.2.10" />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="ebokId">4. Numer identyfikacyjny (ID)</label>
+              <input type="text" id="ebokId" placeholder="np. ID-10293" />
+            </div>
+            <div class="form-group">
+              <label for="ebokPin">PIN (eBOK)</label>
+              <input type="text" id="ebokPin" placeholder="np. 4829" maxlength="10" />
+            </div>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="hasEquipment" />
+            <label for="hasEquipment">Wydano sprzęt / urządzenie (protokół odbioru)</label>
+          </div>
+
+          <div class="form-group" id="equipmentGroup" style="display: none;">
+            <label for="equipmentDesc">Opis / model udostępnionego sprzętu</label>
+            <input type="text" id="equipmentDesc" placeholder="np. Terminal ONT / Router Wi-Fi" />
+          </div>
+        </fieldset>
 
         <div class="actions">
           <button type="button" id="printBtn" class="btn primary">
             Drukuj / Zapisz PDF
           </button>
           <button type="button" id="copyBtn" class="btn secondary">
-            Kopiuj tekst
+            Kopiuj treść umowy
           </button>
-          <button type="reset" class="btn ghost">Wyczyść</button>
+          <button type="reset" class="btn ghost">Wyczyść formularz</button>
         </div>
         <p id="statusMsg" class="status-msg"></p>
       </form>
@@ -124,84 +233,132 @@
     <!-- PRAWA KOLUMNA: PODGLĄD UMOWY -->
     <main class="panel preview-panel">
       <article id="contractPreview" class="document">
-        <h2>UMOWA O ŚWIADCZENIE USŁUG KOMUNIKACJI ELEKTRONICZNEJ</h2>
-        <p class="doc-meta">
-          (Projekt pomocniczy — nie stanowi porady prawnej)
-        </p>
+        <div class="doc-header">
+          <img
+            src="https://www.mediatelekom.pl/img/logo.png"
+            alt="Logo"
+            class="doc-logo"
+            onerror="this.style.display='none'"
+          />
+          <div class="doc-brand-bar">
+            <span class="brand-badge">MAXNET</span>
+            <span>Umowa Abonencka na świadczenie usług telekomunikacyjnych</span>
+          </div>
+          <h2>
+            UMOWA ABONENCKA NR
+            <span id="outContractNumber" class="placeholder">[NR]</span>
+          </h2>
+          <p class="doc-meta">
+            Zawarta w dniu: <span id="outContractDate" class="placeholder">[data]</span>,
+            miejscowość: <span id="outContractCity" class="placeholder">[miejscowość]</span>
+          </p>
+        </div>
 
         <section>
-          <h3>§ 1. Strony umowy</h3>
+          <h3>Dostawca usług i Abonent</h3>
           <p>
-            Zawarta pomiędzy Dostawcą Usług a Abonentem:
+            Zawarta pomiędzy: <strong>Łukasz Hamerski</strong> prowadzącym działalność
+            gospodarczą pod nazwą <strong>MAXNET Łukasz Hamerski</strong>,
+            ul. Świętojańska 139/38, 81-401 Gdynia, NIP: 586-202-62-76, REGON: 192877547,
+            tel.: (58) 688 88 88, kom.: 501 579 666, fax: (58) 732 12 12,
+            e-mail: biuro@maxnet.biz, www: www.maxnet.com.pl (BOK: 81-402 Gdynia,
+            ul. Biskupa Dominika 24), zwanym dalej „Dostawcą usług” lub „Operatorem”,
+            reprezentowanym przez: <span id="outOperatorRep" class="placeholder">[reprezentant]</span>
+            a „Abonentem”:
           </p>
-          <ul>
-            <li>
-              <strong>Imię i nazwisko:</strong>
-              <span id="outName" class="placeholder">[Imię i nazwisko]</span>
-            </li>
-            <li>
-              <strong>Adres zamieszkania:</strong>
-              <span id="outAddress" class="placeholder">[Adres zamieszkania]</span>
-            </li>
-            <li>
-              <strong>PESEL:</strong>
-              <span id="outPesel" class="placeholder">[Numer PESEL]</span>
-            </li>
-          </ul>
+
+          <div class="info-grid">
+            <div><strong>Nazwisko i imię:</strong> <span id="outFullName" class="placeholder">[Nazwisko i imię]</span></div>
+            <div><strong>PESEL:</strong> <span id="outPesel" class="placeholder">[PESEL]</span></div>
+            <div><strong>Adres:</strong> <span id="outAddress" class="placeholder">[Adres]</span></div>
+            <div><strong>Kod pocztowy i miejscowość:</strong> <span id="outPostalCity" class="placeholder">[kod, miejscowość]</span></div>
+            <div><strong>Telefony:</strong> <span id="outPhones" class="placeholder">[telefony]</span></div>
+            <div><strong>Adres e-mail:</strong> <span id="outEmail" class="placeholder">[e-mail]</span></div>
+            <div><strong>Indywidualny nr konta (BS SZTUM):</strong> <span id="outBankAccount" class="placeholder">[nr konta]</span></div>
+            <div><strong>ID osoby polecającej:</strong> <span id="outReferrerId" class="placeholder">[brak / ID]</span></div>
+            <div class="span-2">
+              <strong>Adres do korespondencji:</strong>
+              <span id="outCorrAddress" class="filled">jw.</span>
+            </div>
+          </div>
         </section>
 
         <section>
-          <h3>§ 2. Miejsce instalacji usługi</h3>
-          <p>
-            Zakończenie sieci oraz instalacja urządzeń końcowych nastąpią pod adresem:
-          </p>
-          <p class="highlight-box">
-            <span id="outInstall" class="placeholder">[Miejsce instalacji]</span>
-          </p>
-        </section>
-
-        <section>
-          <h3>§ 2a. Usługa, opłaty i czas trwania</h3>
-          <ul>
+          <h3>Warunki umowy, taryfa i opłaty</h3>
+          <ul class="clean-list">
             <li>
-              <strong>Wybrana usługa:</strong>
-              <span id="outService" class="filled"></span>
-            </li>
-            <li>
-              <strong>Abonament miesięczny:</strong>
-              <span id="outFee" class="placeholder">[Kwota]</span>
-            </li>
-            <li>
-              <strong>Okres obowiązywania:</strong>
+              <strong>1. Okres, na jaki została zawarta umowa:</strong>
               <span id="outDuration" class="filled"></span>
             </li>
+            <li>
+              <strong>Wybrana taryfa / rodzaj usługi:</strong>
+              <span id="outTariff" class="filled"></span>
+            </li>
+            <li>
+              <strong>Abonament (w okresie promocyjnym / po okresie promocyjnym):</strong>
+              <span id="outPromoFee" class="placeholder">[kwota promocyjna]</span> /
+              <span id="outRegularFee" class="placeholder">[kwota po promocji]</span>
+            </li>
+            <li>
+              <strong>Jednorazowa opłata aktywacyjna:</strong>
+              <span id="outActivationFee" class="placeholder">[opłata aktywacyjna]</span>
+            </li>
           </ul>
-          <p id="outEquipmentBlock" style="display: none;">
-            <strong>Urządzenie końcowe (dzierżawa):</strong>
-            <span id="outEquipment" class="placeholder">[Model urządzenia]</span>.
-            Abonent zobowiązuje się do zwrotu urządzenia po zakończeniu umowy.
-          </p>
         </section>
 
         <section>
-          <h3>§ 3. Postanowienia końcowe</h3>
-          <p>
-            Szczegółowy zakres usług, parametry techniczne oraz opłaty określa
-            cennik i regulamin świadczenia usług załączone do umowy.
+          <h3>Miejsce instalacji, IP oraz identyfikacja (eBOK)</h3>
+          <p class="highlight-box">
+            <strong>Miejsce wykonania instalacji i świadczenia usług:</strong>
+            <span id="outInstallFull" class="placeholder">[Adres instalacji]</span>
+            <br />
+            <small id="outLegalTitle" class="filled">
+              Abonent oświadcza i zapewnia, że posiada tytuł prawny do w/w lokalu.
+            </small>
           </p>
-          <p class="date-line">
-            Data wygenerowania szkicu: <span id="outDate"></span>
+
+          <ul class="clean-list">
+            <li>
+              <strong>3. Przydzielone adresy IP:</strong>
+              <span id="outIpAddresses" class="placeholder">[adresy IP]</span>
+            </li>
+            <li>
+              <strong>4. Numer identyfikacyjny (ID) / PIN (eBOK — www.maxnet24.pl):</strong>
+              ID: <span id="outEbokId" class="placeholder">[ID]</span>,
+              PIN: <span id="outEbokPin" class="placeholder">[PIN]</span>
+            </li>
+            <li>
+              <strong>5. Terminy instalacji i aktywacji:</strong>
+              Wykonanie instalacji i podłączenie do sieci nastąpi nie później niż w ciągu
+              30 dni od podpisania umowy, a rozpoczęcie świadczenia usług nie później niż
+              w ciągu 14 dni od dnia wykonania przyłączenia.
+            </li>
+          </ul>
+
+          <div id="outEquipmentSection" class="equipment-box" style="display: none;">
+            <strong>Protokół wykonania instalacji i udostępnienia sprzętu:</strong>
+            <span id="outEquipmentDesc" class="placeholder">[Opis sprzętu]</span>.
+            Poświadczam odbiór działającego łącza oraz udostępnionego sprzętu zgodnie z warunkami umowy.
+          </div>
+        </section>
+
+        <section>
+          <h3>Postanowienia końcowe</h3>
+          <p>
+            Szczegółowe zasady świadczenia usług, rozliczeń, obsługi serwisowej,
+            reklamacji oraz załączniki określa treść umowy i dokumenty załączone.
+            Data wygenerowania szkicu: <span id="outGenDate"></span>.
           </p>
         </section>
 
         <div class="signatures">
           <div class="sig-box">
             <div class="sig-line"></div>
-            <span>Podpis Dostawcy</span>
+            <span>Za Dostawcę usług</span>
           </div>
           <div class="sig-box">
             <div class="sig-line"></div>
-            <span>Podpis Abonenta</span>
+            <span>Za Abonenta / Odbiór sprzętu</span>
           </div>
         </div>
       </article>
