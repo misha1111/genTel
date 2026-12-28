@@ -1,31 +1,76 @@
 const form = document.getElementById("contractForm");
-const firstName = document.getElementById("firstName");
-const lastName = document.getElementById("lastName");
-const address = document.getElementById("address");
-const pesel = document.getElementById("pesel");
-const sameAddress = document.getElementById("sameAddress");
-const installLocation = document.getElementById("installLocation");
-const serviceType = document.getElementById("serviceType");
-const monthlyFee = document.getElementById("monthlyFee");
-const duration = document.getElementById("duration");
-const hasEquipment = document.getElementById("hasEquipment");
-const equipmentGroup = document.getElementById("equipmentGroup");
-const equipmentModel = document.getElementById("equipmentModel");
+
+const fields = {
+  contractNumber: document.getElementById("contractNumber"),
+  contractDate: document.getElementById("contractDate"),
+  contractCity: document.getElementById("contractCity"),
+  operatorRep: document.getElementById("operatorRep"),
+  fullName: document.getElementById("fullName"),
+  address: document.getElementById("address"),
+  postalCode: document.getElementById("postalCode"),
+  city: document.getElementById("city"),
+  pesel: document.getElementById("pesel"),
+  phones: document.getElementById("phones"),
+  email: document.getElementById("email"),
+  bankAccount: document.getElementById("bankAccount"),
+  referrerId: document.getElementById("referrerId"),
+  sameCorrAddress: document.getElementById("sameCorrAddress"),
+  corrAddressGroup: document.getElementById("corrAddressGroup"),
+  corrAddress: document.getElementById("corrAddress"),
+  corrPostal: document.getElementById("corrPostal"),
+  corrCity: document.getElementById("corrCity"),
+  durationPeriod: document.getElementById("durationPeriod"),
+  tariff: document.getElementById("tariff"),
+  promoFee: document.getElementById("promoFee"),
+  regularFee: document.getElementById("regularFee"),
+  activationFee: document.getElementById("activationFee"),
+  sameInstallAddress: document.getElementById("sameInstallAddress"),
+  installAddress: document.getElementById("installAddress"),
+  installPostal: document.getElementById("installPostal"),
+  installCity: document.getElementById("installCity"),
+  legalTitle: document.getElementById("legalTitle"),
+  ipAddresses: document.getElementById("ipAddresses"),
+  ebokId: document.getElementById("ebokId"),
+  ebokPin: document.getElementById("ebokPin"),
+  hasEquipment: document.getElementById("hasEquipment"),
+  equipmentGroup: document.getElementById("equipmentGroup"),
+  equipmentDesc: document.getElementById("equipmentDesc"),
+};
+
+const out = {
+  contractNumber: document.getElementById("outContractNumber"),
+  contractDate: document.getElementById("outContractDate"),
+  contractCity: document.getElementById("outContractCity"),
+  operatorRep: document.getElementById("outOperatorRep"),
+  fullName: document.getElementById("outFullName"),
+  pesel: document.getElementById("outPesel"),
+  address: document.getElementById("outAddress"),
+  postalCity: document.getElementById("outPostalCity"),
+  phones: document.getElementById("outPhones"),
+  email: document.getElementById("outEmail"),
+  bankAccount: document.getElementById("outBankAccount"),
+  referrerId: document.getElementById("outReferrerId"),
+  corrAddress: document.getElementById("outCorrAddress"),
+  duration: document.getElementById("outDuration"),
+  tariff: document.getElementById("outTariff"),
+  promoFee: document.getElementById("outPromoFee"),
+  regularFee: document.getElementById("outRegularFee"),
+  activationFee: document.getElementById("outActivationFee"),
+  installFull: document.getElementById("outInstallFull"),
+  legalTitle: document.getElementById("outLegalTitle"),
+  ipAddresses: document.getElementById("outIpAddresses"),
+  ebokId: document.getElementById("outEbokId"),
+  ebokPin: document.getElementById("outEbokPin"),
+  equipmentSection: document.getElementById("outEquipmentSection"),
+  equipmentDesc: document.getElementById("outEquipmentDesc"),
+  genDate: document.getElementById("outGenDate"),
+};
+
 const peselHint = document.getElementById("peselHint");
 const statusMsg = document.getElementById("statusMsg");
 
-const outName = document.getElementById("outName");
-const outAddress = document.getElementById("outAddress");
-const outPesel = document.getElementById("outPesel");
-const outInstall = document.getElementById("outInstall");
-const outService = document.getElementById("outService");
-const outFee = document.getElementById("outFee");
-const outDuration = document.getElementById("outDuration");
-const outEquipmentBlock = document.getElementById("outEquipmentBlock");
-const outEquipment = document.getElementById("outEquipment");
-const outDate = document.getElementById("outDate");
-
-outDate.textContent = new Date().toLocaleDateString("pl-PL");
+out.genDate.textContent = new Date().toLocaleDateString("pl-PL");
+fields.contractDate.value = new Date().toISOString().slice(0, 10);
 
 function isValidPesel(p) {
   if (!/^\d{11}$/.test(p)) return false;
@@ -36,7 +81,7 @@ function isValidPesel(p) {
 }
 
 function setField(el, value, fallback) {
-  const clean = value.trim();
+  const clean = (value || "").trim();
   if (clean) {
     el.textContent = clean;
     el.className = "filled";
@@ -46,71 +91,117 @@ function setField(el, value, fallback) {
   }
 }
 
+function formatPln(val) {
+  if (val === "" || val === null || val === undefined) return "";
+  return `${Number(val).toFixed(2)} zł`;
+}
+
+function formatDatePl(isoDate) {
+  if (!isoDate) return "";
+  const parts = isoDate.split("-");
+  if (parts.length !== 3) return isoDate;
+  return `${parts[2]}.${parts[1]}.${parts[0]}`;
+}
+
 function updatePreview() {
-  if (sameAddress.checked) {
-    installLocation.value = address.value;
-    installLocation.disabled = true;
+  if (fields.sameInstallAddress.checked) {
+    fields.installAddress.value = fields.address.value;
+    fields.installPostal.value = fields.postalCode.value;
+    fields.installCity.value = fields.city.value;
+    fields.installAddress.disabled = true;
+    fields.installPostal.disabled = true;
+    fields.installCity.disabled = true;
   } else {
-    installLocation.disabled = false;
+    fields.installAddress.disabled = false;
+    fields.installPostal.disabled = false;
+    fields.installCity.disabled = false;
   }
 
-  const digitsOnly = pesel.value.replace(/\D/g, "").slice(0, 11);
-  if (pesel.value !== digitsOnly) {
-    pesel.value = digitsOnly;
+  fields.corrAddressGroup.style.display = fields.sameCorrAddress.checked ? "none" : "block";
+  fields.equipmentGroup.style.display = fields.hasEquipment.checked ? "block" : "none";
+  out.equipmentSection.style.display = fields.hasEquipment.checked ? "block" : "none";
+
+  const digitsOnly = fields.pesel.value.replace(/\D/g, "").slice(0, 11);
+  if (fields.pesel.value !== digitsOnly) {
+    fields.pesel.value = digitsOnly;
   }
 
   if (digitsOnly.length === 0) {
     peselHint.textContent = "";
   } else if (digitsOnly.length < 11) {
-    peselHint.textContent = `Wpisano ${digitsOnly.length}/11 cyfr`;
+    peselHint.textContent = `PESEL: wpisano ${digitsOnly.length}/11 cyfr`;
   } else if (!isValidPesel(digitsOnly)) {
-    peselHint.textContent = "Uwaga: nieprawidłowa suma kontrolna PESEL";
+    peselHint.textContent = "Uwaga: nieprawidłowa suma kontrolna numeru PESEL";
   } else {
-    peselHint.textContent = "PESEL poprawny";
+    peselHint.textContent = "Numer PESEL poprawny";
   }
 
-  const fullName = `${firstName.value.trim()} ${lastName.value.trim()}`.trim();
-  setField(outName, fullName, "[Imię i nazwisko]");
-  setField(outAddress, address.value, "[Adres zamieszkania]");
-  setField(outPesel, digitsOnly, "[Numer PESEL]");
-  setField(outInstall, installLocation.value, "[Miejsce instalacji]");
+  setField(out.contractNumber, fields.contractNumber.value, "[NR]");
+  setField(out.contractDate, formatDatePl(fields.contractDate.value), "[data]");
+  setField(out.contractCity, fields.contractCity.value, "[miejscowość]");
+  setField(out.operatorRep, fields.operatorRep.value, "[reprezentant]");
 
-  outService.textContent = serviceType.options[serviceType.selectedIndex].text;
-  setField(
-    outFee,
-    monthlyFee.value ? `${monthlyFee.value} zł / mies.` : "",
-    "[Kwota]"
-  );
-  outDuration.textContent = duration.value;
+  setField(out.fullName, fields.fullName.value, "[Nazwisko i imię]");
+  setField(out.pesel, digitsOnly, "[PESEL]");
+  setField(out.address, fields.address.value, "[Adres]");
 
-  equipmentGroup.style.display = hasEquipment.checked ? "block" : "none";
-  outEquipmentBlock.style.display = hasEquipment.checked ? "block" : "none";
-  setField(outEquipment, equipmentModel.value, "[Model urządzenia]");
+  const postalCity = `${fields.postalCode.value.trim()} ${fields.city.value.trim()}`.trim();
+  setField(out.postalCity, postalCity, "[kod, miejscowość]");
+  setField(out.phones, fields.phones.value, "[telefony]");
+  setField(out.email, fields.email.value, "[e-mail]");
+  setField(out.bankAccount, fields.bankAccount.value, "[nr konta]");
+  setField(out.referrerId, fields.referrerId.value, "[brak]");
+
+  if (fields.sameCorrAddress.checked) {
+    out.corrAddress.textContent = "jw.";
+    out.corrAddress.className = "filled";
+  } else {
+    const corrFull = [
+      fields.corrAddress.value.trim(),
+      `${fields.corrPostal.value.trim()} ${fields.corrCity.value.trim()}`.trim(),
+    ]
+      .filter(Boolean)
+      .join(", ");
+    setField(out.corrAddress, corrFull, "[Adres do korespondencji]");
+  }
+
+  out.duration.textContent = fields.durationPeriod.value;
+  out.tariff.textContent = fields.tariff.value;
+  setField(out.promoFee, formatPln(fields.promoFee.value), "[kwota promocyjna]");
+  setField(out.regularFee, formatPln(fields.regularFee.value), "[kwota po promocji]");
+  setField(out.activationFee, formatPln(fields.activationFee.value), "[opłata aktywacyjna]");
+
+  const installFull = [
+    fields.installAddress.value.trim(),
+    `${fields.installPostal.value.trim()} ${fields.installCity.value.trim()}`.trim(),
+  ]
+    .filter(Boolean)
+    .join(", ");
+  setField(out.installFull, installFull, "[Adres instalacji]");
+
+  out.legalTitle.textContent = fields.legalTitle.checked
+    ? "Abonent oświadcza i zapewnia, że posiada tytuł prawny do w/w lokalu."
+    : "Brak zaznaczonego oświadczenia o tytule prawnym do lokalu.";
+
+  setField(out.ipAddresses, fields.ipAddresses.value, "[adresy IP]");
+  setField(out.ebokId, fields.ebokId.value, "[ID]");
+  setField(out.ebokPin, fields.ebokPin.value, "[PIN]");
+  setField(out.equipmentDesc, fields.equipmentDesc.value, "[Opis sprzętu]");
 }
 
-[
-  firstName,
-  lastName,
-  address,
-  pesel,
-  installLocation,
-  serviceType,
-  monthlyFee,
-  duration,
-  equipmentModel,
-].forEach((el) => {
+Object.values(fields).forEach((el) => {
+  if (!el || !el.addEventListener) return;
   el.addEventListener("input", updatePreview);
   el.addEventListener("change", updatePreview);
 });
 
-sameAddress.addEventListener("change", updatePreview);
-hasEquipment.addEventListener("change", updatePreview);
-
 form.addEventListener("reset", () => {
   setTimeout(() => {
-    installLocation.disabled = false;
-    equipmentGroup.style.display = "none";
-    outEquipmentBlock.style.display = "none";
+    fields.contractDate.value = new Date().toISOString().slice(0, 10);
+    fields.sameCorrAddress.checked = true;
+    fields.sameInstallAddress.checked = false;
+    fields.legalTitle.checked = true;
+    fields.hasEquipment.checked = false;
     statusMsg.textContent = "";
     updatePreview();
   }, 0);
@@ -131,3 +222,6 @@ document.getElementById("copyBtn").addEventListener("click", async () => {
 });
 
 updatePreview();
+```[cite: 1, 2, 6, 8]
+
+Chcesz dodać jeszcze konkretne warianty taryf z cennika albo sekcję z załącznikami (np. protokołem zdawczo-odbiorczym lub zgodami/oświadczeniami abonenta)?[cite: 7]
