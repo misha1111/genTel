@@ -1,1 +1,147 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Umowy Telekomunikacyjnej</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- LEWA KOLUMNA: FORMULARZ -->
+    <aside class="panel form-panel">
+      <h1>Generator umowy</h1>
+      <p class="subtitle">
+        Dane przetwarzane są wyłącznie lokalnie w Twojej przeglądarce.
+      </p>
+
+      <form id="contractForm" autocomplete="off">
+        <div class="form-group">
+          <label for="firstName">Imię</label>
+          <input type="text" id="firstName" placeholder="np. Jan" required />
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">Nazwisko</label>
+          <input type="text" id="lastName" placeholder="np. Kowalski" required />
+        </div>
+
+        <div class="form-group">
+          <label for="address">Adres zamieszkania</label>
+          <input
+            type="text"
+            id="address"
+            placeholder="np. ul. Przykładowa 1/2, 00-001 Miasto"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="pesel">Numer PESEL</label>
+          <input
+            type="text"
+            id="pesel"
+            placeholder="11 cyfr"
+            maxlength="11"
+            inputmode="numeric"
+            required
+          />
+          <small id="peselHint" class="hint"></small>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="sameAddress" />
+          <label for="sameAddress">Miejsce instalacji takie samo jak adres</label>
+        </div>
+
+        <div class="form-group">
+          <label for="installLocation">Miejsce instalacji</label>
+          <input
+            type="text"
+            id="installLocation"
+            placeholder="np. ul. Kwiatowa 5, 00-002 Miasto"
+            required
+          />
+        </div>
+
+        <div class="actions">
+          <button type="button" id="printBtn" class="btn primary">
+            Drukuj / Zapisz PDF
+          </button>
+          <button type="button" id="copyBtn" class="btn secondary">
+            Kopiuj tekst
+          </button>
+          <button type="reset" class="btn ghost">Wyczyść</button>
+        </div>
+        <p id="statusMsg" class="status-msg"></p>
+      </form>
+    </aside>
+
+    <!-- PRAWA KOLUMNA: PODGLĄD UMOWY -->
+    <main class="panel preview-panel">
+      <article id="contractPreview" class="document">
+        <h2>UMOWA O ŚWIADCZENIE USŁUG KOMUNIKACJI ELEKTRONICZNEJ</h2>
+        <p class="doc-meta">
+          (Projekt pomocniczy — nie stanowi porady prawnej)
+        </p>
+
+        <section>
+          <h3>§ 1. Strony umowy</h3>
+          <p>
+            Zawarta pomiędzy Dostawcą Usług a Abonentem:
+          </p>
+          <ul>
+            <li>
+              <strong>Imię i nazwisko:</strong>
+              <span id="outName" class="placeholder">[Imię i nazwisko]</span>
+            </li>
+            <li>
+              <strong>Adres zamieszkania:</strong>
+              <span id="outAddress" class="placeholder">[Adres zamieszkania]</span>
+            </li>
+            <li>
+              <strong>PESEL:</strong>
+              <span id="outPesel" class="placeholder">[Numer PESEL]</span>
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h3>§ 2. Miejsce instalacji usługi</h3>
+          <p>
+            Zakończenie sieci oraz instalacja urządzeń końcowych nastąpią pod adresem:
+          </p>
+          <p class="highlight-box">
+            <span id="outInstall" class="placeholder">[Miejsce instalacji]</span>
+          </p>
+        </section>
+
+        <section>
+          <h3>§ 3. Postanowienia końcowe</h3>
+          <p>
+            Szczegółowy zakres usług, parametry techniczne oraz opłaty określa
+            cennik i regulamin świadczenia usług załączone do umowy.
+          </p>
+          <p class="date-line">
+            Data wygenerowania szkicu: <span id="outDate"></span>
+          </p>
+        </section>
+
+        <div class="signatures">
+          <div class="sig-box">
+            <div class="sig-line"></div>
+            <span>Podpis Dostawcy</span>
+          </div>
+          <div class="sig-box">
+            <div class="sig-line"></div>
+            <span>Podpis Abonenta</span>
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
 
